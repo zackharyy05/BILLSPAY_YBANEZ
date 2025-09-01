@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BILLSPAY_YBANEZ.MainPage"     >
+    <StackLayout Padding="20" Spacing="20">
+
+            <!-- Total Per Person Display -->
+            <Border BackgroundColor="#333333" Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"
+                                    />
+                </Border.StrokeShape>
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Total Per Person -->
+                    <StackLayout Grid.Column="0" VerticalOptions="Center">
+                        <Label Text="TOTAL P/PERSON" TextColor="#5DD8FA" FontAttributes="Bold" FontSize="14" />
+                        <Label x:Name="TotalPerPersonLabel" Text="$0.00" TextColor="LightGray" FontSize="36" FontAttributes="Bold" />
+                    </StackLayout>
+
+                    <!-- Right: Subtotal and Tip -->
+                    <StackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="SUBTOTAL" TextColor="LightGray" FontAttributes="Bold" FontSize="12" />
+                        <Label x:Name="SubtotalLabel" Text="$0.00" TextColor="LightGray" FontSize="20" FontAttributes="Bold" />
+
+                        <Label Text="TIP" TextColor="LightGray" FontAttributes="Bold" FontSize="12" Margin="0,10,0,0"/>
+                        <Label x:Name="TipLabel" Text="$0.00" TextColor="LightGray" FontSize="20" FontAttributes="Bold" />
+                    </StackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Enter your bill -->
+            <StackLayout>
+                <Label Text="Enter your bill:" TextColor="LightGray" />
+                <Entry x:Name="BillEntry" Placeholder="$ 0.0" TextColor="LightGray" Keyboard="Numeric" BackgroundColor="#333333" />
+            </StackLayout>
+
+            <!-- Choose your tip buttons -->
+            <StackLayout>
+                <Label Text="Choose your tip" TextColor="LightGray" />
+                <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="15">
+                    <Button x:Name="Tip10Button" Text="10%" BackgroundColor="#5A32F5" TextColor="White" WidthRequest="70" HeightRequest="50" CornerRadius="8"/>
+                    <Button x:Name="Tip15Button" Text="15%" BackgroundColor="#5A32F5" TextColor="White" WidthRequest="70" HeightRequest="50" CornerRadius="8"/>
+                    <Button x:Name="Tip20Button" Text="20%" BackgroundColor="#5A32F5" TextColor="White" WidthRequest="70" HeightRequest="50" CornerRadius="8"/>
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Tip slider -->
+            <StackLayout>
+                <Label x:Name="TipPercentLabel" Text="Tip: 0%" TextColor="LightGray" />
+                <Slider x:Name="TipSlider" Minimum="0" Maximum="100" Value="0" />
+            </StackLayout>
+
+            <!-- Split the total -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Split the total" TextColor="LightGray" VerticalOptions="Center" />
+                <Button x:Name="SplitMinusButton" Text="-" BackgroundColor="#5A32F5" TextColor="White" WidthRequest="40" HeightRequest="40" CornerRadius="8"/>
+                <Label x:Name="SplitCountLabel" Text="1" TextColor="LightGray" VerticalOptions="Center" FontSize="20" />
+                <Button x:Name="SplitPlusButton" Text="+" BackgroundColor="#5A32F5" TextColor="White" WidthRequest="40" HeightRequest="40" CornerRadius="8"/>
+            </StackLayout>
+
+        </StackLayout>
+
+    </ContentPage>
